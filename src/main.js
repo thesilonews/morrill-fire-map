@@ -10,9 +10,6 @@
  *   ui/               → panel, timeslider, legend, search, goes-player
  */
 
-import { inject } from '@vercel/analytics'
-inject()
-
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { Protocol } from 'pmtiles'
@@ -38,8 +35,7 @@ maplibregl.addProtocol('cog', cogProtocol)
 const CONFIG = await fetch(`./fire.config.json?v=${__BUILD_DATE__}`).then(r => r.json())
 
 // In production, rewrite ../data/ paths to the GCS bucket base URL.
-// Set VITE_ASSETS_BASE in Vercel env vars:
-//   https://storage.googleapis.com/silo-assets/morrill-2026-03
+// VITE_ASSETS_BASE is set in .env.production.
 const ASSETS_BASE = import.meta.env.VITE_ASSETS_BASE
 if (ASSETS_BASE) {
   const rewrite = s => typeof s === 'string' ? s.replace(/^\.\.\/data\/[^/]+\//, ASSETS_BASE + '/') : s

@@ -59,7 +59,8 @@ export default defineConfig({
   define: {
     __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
   },
-  base: './',
+  // Served at thesilonews.com/morrill-fire-map/ by the `morrill-fire-map` Worker (wrangler.jsonc).
+  base: '/morrill-fire-map/',
   plugins: [serveParentData()],
   server: {
     port: 3000,
@@ -67,7 +68,8 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
-    outDir: 'dist',
+    outDir: 'dist/morrill-fire-map',
+    emptyOutDir: true,
     assetsDir: 'assets',
     rollupOptions: {
       output: { manualChunks: { maplibre: ['maplibre-gl'] } },
