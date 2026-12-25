@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && bun -e \"await Bun.write(\\\"dist/_headers\\\", \\\"https://:project.:subdomain.workers.dev/*\\\\n  X-Robots-Tag: noindex\\\\n\\\")\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "bun run build && bunx wrangler deploy"
   },
   "dependencies": {
     "@geomatico/maplibre-cog-protocol": "^0.8.0",
